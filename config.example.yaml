@@ -1,0 +1,53 @@
+# 复制本文件为 config.yaml 并按需修改
+
+llm:
+  # 任何 OpenAI 兼容接口都行，例如：
+  #   DeepSeek:  https://api.deepseek.com/v1
+  #   Kimi/Moonshot: https://api.moonshot.cn/v1
+  #   Qwen/阿里:  https://dashscope.aliyuncs.com/compatible-mode/v1
+  #   本地 Ollama: http://localhost:11434/v1
+  base_url: "https://api.deepseek.com/v1"
+  # 从环境变量读取，比直接写在文件里更安全
+  api_key_env: "LLM_API_KEY"
+  api_key: ""
+  model: "deepseek-chat"
+  temperature: 0.8
+  max_tokens: 500
+  timeout: 60
+  # 调用失败时的兜底回复
+  fallback_reply: "我先忙一下，待会儿回你～"
+
+wechat:
+  # 每隔多少秒轮询一次新消息
+  poll_interval: 0.5
+  # 是否回复群聊
+  reply_to_groups: false
+  # 群聊里是否只回复 @ 到自己的消息
+  group_mention_only: true
+  # 只想让某人被自动回复，就填备注/昵称；留空则尽力监听所有好友
+  allowlist: []
+  # 这些联系人永不自动回复
+  blocklist: []
+  # 同一个聊天两次自动回复之间的最小间隔（秒），防止死循环/刷屏
+  cooldown_seconds: 6
+  # 消息包含这些关键词就不回复
+  never_reply_keywords: []
+  # 回复最大长度（字符），超长会截断
+  max_reply_len: 120
+  # 试跑模式：只打印将要发送的内容，不真的发
+  dry_run: false
+
+memory:
+  # 每个联系人最多保留多少条上下文
+  max_messages: 20
+  # 超过该秒数的对话不再作为上下文（但仍会回复）
+  ttl_seconds: 3600
+  # 历史记录存储目录
+  dir: "data/memory"
+
+bot:
+  # 对外显示的名字，会被写进人设里
+  name: "小助手"
+  # 人设提示词文件，用自己的话描述想扮演的角色
+  persona_file: "persona_template.md"
+  log_level: "INFO"
